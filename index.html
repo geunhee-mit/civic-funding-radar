@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Civic Tech Funding Radar — 비등록 팀·개인 전용</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --surface: #131922;
+      --surface-2: #1a2330;
+      --border: #253142;
+      --text: #e6edf5;
+      --muted: #8fa1b8;
+      --accent: #38bdf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --purple: #c084fc;
+      --red: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+      gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--border);
+    }
+    h1 { margin: 0; font-size: 26px; letter-spacing: -0.4px; }
+    .sub { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+    .rule-banner {
+      margin-top: 18px; padding: 12px 16px; border-radius: 12px;
+      background: rgba(52, 211, 153, 0.09); border: 1px solid rgba(52, 211, 153, 0.3);
+      font-size: 13px; color: #a7f3d0;
+    }
+    .kpis {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px;
+    }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+    }
+    .kpi .label { font-size: 12px; color: var(--muted); }
+    .kpi .val { font-size: 24px; font-weight: 800; margin-top: 4px; }
+    .controls {
+      margin-top: 20px; display: grid; gap: 12px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+    }
+    .search-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    input[type="search"] {
+      flex: 1; min-width: 220px; padding: 10px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 14px;
+    }
+    select {
+      padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 13px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; cursor: pointer;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
+      transition: all 0.15s ease;
+    }
+    .pill.active { background: var(--accent); color: #06101a; border-color: var(--accent); font-weight: 700; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; margin-top: 20px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; display: flex; flex-direction: column; gap: 10px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .badge {
+      display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    }
+    .b-ind { background: rgba(52,211,153,0.16); color: var(--green); border: 1px solid rgba(52,211,153,0.4); }
+    .b-team { background: rgba(251,191,36,0.15); color: var(--amber); border: 1px solid rgba(251,191,36,0.4); }
+    .b-fiscal { background: rgba(192,132,252,0.16); color: var(--purple); border: 1px solid rgba(192,132,252,0.4); }
+    .b-dday { background: rgba(248,113,113,0.18); color: var(--red); border: 1px solid rgba(248,113,113,0.4); }
+    .b-region { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+    .card h3 { margin: 2px 0 0; font-size: 16px; line-height: 1.35; }
+    .org { font-size: 12px; color: var(--muted); }
+    .meta {
+      display: grid; gap: 4px; font-size: 12.5px; padding: 10px 12px;
+      border-radius: 10px; background: var(--surface-2);
+    }
+    .summary { font-size: 13px; color: #cbd5e1; margin: 0; }
+    .tip {
+      font-size: 12px; color: #93c5fd; background: rgba(56,189,248,0.08);
+      padding: 8px 10px; border-radius: 8px; border-left: 3px solid var(--accent);
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: 11px; padding: 2px 8px; border-radius: 6px; background: var(--bg); color: var(--muted); border: 1px solid var(--border); }
+    .card-foot {
+      margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .status-sel {
+      font-size: 12px; padding: 5px 8px; border-radius: 8px;
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+    }
+    a.btn {
+      text-decoration: none; font-size: 12px; font-weight: 700;
+      padding: 6px 12px; border-radius: 8px; background: var(--accent); color: #06101a;
+    }
+    a.btn:hover { opacity: 0.9; }
+    @media (max-width: 720px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>📡 Civic Tech & Public Good Funding Radar</h1>
+        <div class="sub">공인 비영리단체 등록 없이 <b>개인 · 비등록 팀 · 피스컬 스폰서십</b>으로 지원 가능한 시빅테크·공익 펀딩 레이더</div>
+      </div>
+      <div class="sub" id="updatedAt"></div>
+    </header>
+
+    <div class="rule-banner">
+      ✅ <b>자격 필터 기준:</b> 비영리법인/민간단체 등록을 필수 요구하는 공고는 제외하고, <b>🟢 개인 직접 지원</b> · <b>🟡 비등록 팀/시민모임</b> · <b>🟣 피스컬 스폰서십(Open Collective 등)</b> 가능 프로그램만 수록했습니다.
+    </div>
+
+    <section class="kpis" id="kpis"></section>
+
+    <section class="controls">
+      <div class="search-row">
+        <input type="search" id="q" placeholder="프로그램명, 재단, 키워드 검색 (예: NLnet, 풀씨, 오픈소스, 재난)..." />
+        <select id="regionSel">
+          <option value="all">권역: 전체</option>
+          <option value="국내">국내</option>
+          <option value="글로벌">글로벌</option>
+        </select>
+        <select id="statusFilter">
+          <option value="all">내 상태: 전체</option>
+          <option value="관심">⭐ 관심</option>
+          <option value="준비중">📝 준비중</option>
+          <option value="지원완료">✅ 지원완료</option>
+        </select>
+      </div>
+      <div class="pills" id="eligPills">
+        <button class="pill active" data-elig="all">자격 전체</button>
+        <button class="pill" data-elig="individual">🟢 개인 직접 지원</button>
+        <button class="pill" data-elig="team">🟡 비등록 팀·모임</button>
+        <button class="pill" data-elig="fiscal">🟣 피스컬 스폰서십</button>
+      </div>
+      <div class="pills" id="tagPills"></div>
+    </section>
+
+    <section class="grid" id="grid"></section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "civic_funding_radar_status_v1";
+    let items = [];
+    let state = { q: "", region: "all", elig: "all", tag: "all", status: "all" };
+    let savedStatus = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+
+    function calcDDay(dateStr) {
+      if (!dateStr) return null;
+      const now = new Date(); now.setHours(0,0,0,0);
+      const target = new Date(dateStr + "T00:00:00");
+      const diff = Math.round((target - now) / 86400000);
+      if (diff < 0) return `마감 지남 (${dateStr})`;
+      if (diff === 0) return "D-DAY";
+      return `D-${diff}`;
+    }
+
+    function eligBadge(e, label) {
+      const cls = e === "individual" ? "b-ind" : (e === "team" ? "b-team" : "b-fiscal");
+      return `<span class="badge ${cls}">${label}</span>`;
+    }
+
+    function renderKPIs(filtered) {
+      const indCount = items.filter(x => x.eligibility === "individual").length;
+      const krCount = items.filter(x => x.region === "국내").length;
+      const starCount = Object.values(savedStatus).filter(v => v === "관심" || v === "준비중").length;
+      document.getElementById("kpis").innerHTML = `
+        <div class="kpi"><div class="label">전체 수록 펀딩</div><div class="val">${items.length}</div></div>
+        <div class="kpi"><div class="label">🟢 개인 직접 지원</div><div class="val" style="color:var(--green)">${indCount}</div></div>
+        <div class="kpi"><div class="label">국내 / 글로벌</div><div class="val">${krCount} / ${items.length - krCount}</div></div>
+        <div class="kpi"><div class="label">⭐ 관심 · 준비중</div><div class="val" style="color:var(--amber)">${starCount}</div></div>
+      `;
+    }
+
+    function render() {
+      const filtered = items.filter(x => {
+        if (state.region !== "all" && x.region !== state.region) return false;
+        if (state.elig !== "all" && x.eligibility !== state.elig) return false;
+        if (state.tag !== "all" && !x.tags.includes(state.tag)) return false;
+        const mySt = savedStatus[x.id] || "미검토";
+        if (state.status !== "all" && mySt !== state.status) return false;
+        if (state.q) {
+          const hay = (x.name + " " + x.org + " " + x.summary + " " + x.tip + " " + x.tags.join(" ")).toLowerCase();
+          if (!hay.includes(state.q.toLowerCase())) return false;
+        }
+        return true;
+      });
+
+      renderKPIs(filtered);
+
+      const grid = document.getElementById("grid");
+      if (!filtered.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1; color:var(--muted); padding:32px; text-align:center;">조건에 맞는 펀딩이 없습니다.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(x => {
+        const dday = calcDDay(x.deadline);
+        const mySt = savedStatus[x.id] || "미검토";
+        return `
+          <article class="card">
+            <div class="card-top">
+              <div>${eligBadge(x.eligibility, x.eligibility_label)}</div>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <span class="badge b-region">${x.region} · ${x.type}</span>
+                ${dday ? `<span class="badge b-dday">${dday}</span>` : ""}
+              </div>
+            </div>
+            <div>
+              <h3>${x.name}</h3>
+              <div class="org">${x.org}</div>
+            </div>
+            <div class="meta">
+              <div><b>💰 규모:</b> ${x.amount}</div>
+              <div><b>🗓️ 주기/마감:</b> ${x.cycle}${x.deadline ? ` (다음: ${x.deadline})` : ""}</div>
+            </div>
+            <p class="summary">${x.summary}</p>
+            <div class="tip">💡 <b>지원 팁:</b> ${x.tip}</div>
+            <div class="tags">${x.tags.map(t => `<span class="tag">#${t}</span>`).join("")}</div>
+            <div class="card-foot">
+              <select class="status-sel" data-id="${x.id}">
+                ${["미검토", "관심", "준비중", "지원완료"].map(s => `<option value="${s}" ${mySt === s ? "selected" : ""}>${s === "관심" ? "⭐ 관심" : s === "준비중" ? "📝 준비중" : s === "지원완료" ? "✅ 지원완료" : "미검토"}</option>`).join("")}
+              </select>
+              <a class="btn" href="${x.url}" target="_blank" rel="noopener">공식 페이지 ↗</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".status-sel").forEach(sel => {
+        sel.addEventListener("change", e => {
+          savedStatus[e.target.dataset.id] = e.target.value;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(savedStatus));
+          renderKPIs(filtered);
+        });
+      });
+    }
+
+    async function init() {
+      const res = await fetch("./data.json");
+      items = await res.json();
+      document.getElementById("updatedAt").textContent = `기준일: ${new Date().toISOString().slice(0,10)}`;
+
+      const allTags = [...new Set(items.flatMap(x => x.tags))];
+      const tagWrap = document.getElementById("tagPills");
+      tagWrap.innerHTML = `<button class="pill active" data-tag="all">분야 전체</button>` +
+        allTags.map(t => `<button class="pill" data-tag="${t}">#${t}</button>`).join("");
+
+      tagWrap.querySelectorAll(".pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          tagWrap.querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.tag = btn.dataset.tag;
+          render();
+        });
+      });
+
+      document.getElementById("eligPills").querySelectorAll(".pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#eligPills .pill").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.elig = btn.dataset.elig;
+          render();
+        });
+      });
+
+      document.getElementById("q").addEventListener("input", e => { state.q = e.target.value.trim(); render(); });
+      document.getElementById("regionSel").addEventListener("change", e => { state.region = e.target.value; render(); });
+      document.getElementById("statusFilter").addEventListener("change", e => { state.status = e.target.value; render(); });
+
+      render();
+    }
+    init();
+  </script>
+</body>
+</html>
