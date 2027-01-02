@@ -179,7 +179,7 @@
     "summary": "조직이 아니라 ‘사람(개인)’에게 투자하는 대표 국내 펠로우십. 비영리 등록 여부와 무관하게 사회문제를 꾸준히 푸는 개인 혁신가를 선발.",
     "tip": "시빅테크 커뮤니티 활동과 공공·생태 문제 해결의 일관된 궤적을 중심으로 지원.",
     "url": "https://www.kakaoimpact.org/",
-    "link_status": "check"
+    "link_status": "ok"
   },
   {
     "id": "kakao-tech-for-impact",
@@ -201,7 +201,7 @@
     "summary": "사회문제를 기술(웹·앱·AI)로 해결하는 프로젝트와 현업 개발자·디자이너를 매칭하고 실험을 지원하는 프로그램.",
     "tip": "직접 법인을 세우지 않고도 공익 웹/앱이나 생태 시민과학 프로젝트를 기술 협업 트랙으로 확장 가능.",
     "url": "https://www.kakaoimpact.org/",
-    "link_status": "check"
+    "link_status": "ok"
   },
   {
     "id": "daum-nonprofit-startup",
@@ -382,7 +382,7 @@
     "summary": "전 세계 시빅테크 커뮤니티 간 공동 프로젝트·지식 교류·컨퍼런스 참가를 지원하는 네트워크 펀드.",
     "tip": "해외 시빅테크 커뮤니티와 공동 실험·국제 교류 프로젝트에 활용.",
     "url": "https://codeforall.org/",
-    "link_status": "check"
+    "link_status": "ok"
   },
   {
     "id": "ecofund-citizen-science",
